@@ -11,12 +11,18 @@ jobs:
   build-gtsam-vendordep:
     name: Build gtsam-vendordep
     needs: build-thirdparty-gtsam
+    # temporarily run even if macos can't get scheduled
+    # TODO: remove this!
+    if: always()
     uses: truher/gtsam-vendordep/.github/workflows/ci.yml@calibrated_camera
     # uploads artifacts matching ~/releases
 
   publish-to-maven:
     name: Publish to Maven
     needs: build-gtsam-vendordep
+    # temporarily run even if macos can't get scheduled
+    # TODO: remove this!
+    if: always()
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout build-gtsam repo
