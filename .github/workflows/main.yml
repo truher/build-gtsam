@@ -1,0 +1,34 @@
+name: main
+
+on: [workflow_dispatch, push]
+
+jobs:
+  build-thirdparty-gtsam:
+    name: Build thirdparty-gtsam
+    uses: thirdparty-gtsam/.github/workflows/main.yml
+    # uploads artifacts matching ~/releases
+
+  build-gtsam-vendordep:
+    name: Build gtsam-vendordep
+    needs: build-thirdparty-gtsam
+    uses: gtsam-vendordep/.github/workflows/ci.yml
+    # uploads artifacts matching ~/releases
+
+  publish-to-maven:
+    name: Publish to Maven
+    steps:
+      - name: Checkout build-gtsam repo
+        uses: actions/checkout@v7
+      - name: Download artifacts
+        # downloads the contents of ~/releases into ./publish.
+        uses: actions/download-artifact@v8
+        with:
+          pattern: maven/release/*
+          path: ./publish
+      - name: Commit files
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git switch rc 2>/dev/null || git switch -c rc
+          git add ./publish
+          git diff --cached --quiet || git commit --dry-run -m "build-gtsam run ${{ github.run_id}}"
