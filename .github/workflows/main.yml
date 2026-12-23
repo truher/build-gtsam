@@ -31,8 +31,9 @@ jobs:
         # downloads the contents of ~/releases into ./publish.
         uses: actions/download-artifact@v8
         with:
-          pattern: maven/release/*
+          # pattern: maven/release/*
           path: ./publish
+          merge-multiple: true
       - name: Commit files
         run: |
           git config user.name github-actions[bot]
