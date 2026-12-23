@@ -16,6 +16,7 @@ jobs:
 
   publish-to-maven:
     name: Publish to Maven
+    needs: build-gtsam-vendordep
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout build-gtsam repo
