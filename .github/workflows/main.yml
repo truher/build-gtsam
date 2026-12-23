@@ -5,13 +5,13 @@ on: [workflow_dispatch, push]
 jobs:
   build-thirdparty-gtsam:
     name: Build thirdparty-gtsam
-    uses: thirdparty-gtsam/.github/workflows/main.yml@team100_src
+    uses: truher/thirdparty-gtsam/.github/workflows/main.yml@team100_src
     # uploads artifacts matching ~/releases
 
   build-gtsam-vendordep:
     name: Build gtsam-vendordep
     needs: build-thirdparty-gtsam
-    uses: gtsam-vendordep/.github/workflows/ci.yml@calibrated_camera
+    uses: truher/gtsam-vendordep/.github/workflows/ci.yml@calibrated_camera
     # uploads artifacts matching ~/releases
 
   publish-to-maven:
