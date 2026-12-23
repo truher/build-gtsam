@@ -5,17 +5,20 @@ on: [workflow_dispatch, push]
 jobs:
   build-thirdparty-gtsam:
     name: Build thirdparty-gtsam
+    runs-on: ubuntu-26.04
     uses: thirdparty-gtsam/.github/workflows/main.yml
     # uploads artifacts matching ~/releases
 
   build-gtsam-vendordep:
     name: Build gtsam-vendordep
+    runs-on: ubuntu-26.04
     needs: build-thirdparty-gtsam
     uses: gtsam-vendordep/.github/workflows/ci.yml
     # uploads artifacts matching ~/releases
 
   publish-to-maven:
     name: Publish to Maven
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout build-gtsam repo
         uses: actions/checkout@v7
