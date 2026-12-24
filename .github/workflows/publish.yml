@@ -1,0 +1,29 @@
+name: publish
+
+on: [workflow_dispatch, push]
+
+jobs:
+
+    publish-to-maven:
+    name: Publish to Maven
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout build-gtsam repo
+        uses: actions/checkout@v7
+
+      - name: Download vendordep
+        uses: actions/download-artifact@v8
+        with:
+          repository: truher/gtsam-vendordep
+          run-id: 51629123063
+          github-token: ${{ secrets.GTSAM_VENDORDEP_ARTIFACTS }}
+          name: Maven-gtsam-vendordep
+
+      - name: Commit files
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git switch rc 2>/dev/null || git switch -c rc
+          git status
+          git add ./maven
+          git diff --cached --quiet || git commit --dry-run -m "build-gtsam run ${{ github.run_id}}"
