@@ -32,4 +32,4 @@ jobs:
           git switch rc 2>/dev/null || git switch -c rc
           git status
           git add ./releases
-          git diff --cached --quiet || git commit --dry-run -m "build-gtsam run ${{ github.run_id}}"
+          git diff --cached --quiet || git commit -m "build-gtsam run ${{ github.run_id}}"
