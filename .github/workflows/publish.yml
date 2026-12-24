@@ -31,5 +31,5 @@ jobs:
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git switch rc 2>/dev/null || git switch -c rc
           git status
-          git add ./maven
+          git add ./releases
           git diff --cached --quiet || git commit --dry-run -m "build-gtsam run ${{ github.run_id}}"
