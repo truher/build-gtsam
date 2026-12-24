@@ -1,0 +1,40 @@
+name: publish
+
+on: [workflow_dispatch]
+
+jobs:
+  publish-to-maven:
+    name: Publish to Maven
+    runs-on: ubuntu-26.04
+    permissions:
+      # also needs repo permissions, see settings/actions
+      contents: write
+    steps:
+      - name: Checkout build-gtsam repo
+        uses: actions/checkout@v7
+
+      - name: Download vendordep
+        uses: actions/download-artifact@v8
+        with:
+          repository: truher/gtsam-vendordep
+          run-id: 51635674178
+          github-token: ${{ secrets.GTSAM_VENDORDEP_ARTIFACTS }}
+          name: Maven-gtsam-vendordep
+
+      - name: Move to releases
+        # keeps non-conflicting files
+        shell: bash
+        run: rsync -a maven/release/org releases/
+        
+      - name: Remove source
+        shell: bash
+        run: rm -r maven
+
+      - name: Commit files
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git status
+          git add ./releases
+          git diff --cached --quiet || git commit -m "build-gtsam run ${{ github.run_id}}"
+          git push -u origin main

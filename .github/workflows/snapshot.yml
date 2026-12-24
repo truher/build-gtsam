@@ -1,6 +1,6 @@
 name: publish
 
-on: [workflow_dispatch, push]
+on: [workflow_dispatch]
 
 jobs:
   publish-to-maven:
@@ -20,10 +20,12 @@ jobs:
           run-id: 51635674178
           github-token: ${{ secrets.GTSAM_VENDORDEP_ARTIFACTS }}
           name: Maven-gtsam-vendordep
-      - name: Move to releases
+          
+      - name: Move to snapshots
         # keeps non-conflicting files
         shell: bash
-        run: rsync -a maven/release/org/ releases/
+        run: rsync -a maven/release/org snapshots/
+
       - name: Remove source
         shell: bash
         run: rm -r maven
@@ -32,8 +34,7 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git switch rc 2>/dev/null || git switch -c rc
           git status
-          git add ./releases
+          git add ./snapshots
           git diff --cached --quiet || git commit -m "build-gtsam run ${{ github.run_id}}"
-          git push -u origin rc
+          git push -u origin main
