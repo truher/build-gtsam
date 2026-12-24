@@ -1,4 +1,5 @@
-name: publish
+name: release
+# push to the releases directory
 
 on: [workflow_dispatch]
 
@@ -25,7 +26,7 @@ jobs:
         # keeps non-conflicting files
         shell: bash
         run: rsync -a maven/release/org releases/
-        
+
       - name: Remove source
         shell: bash
         run: rm -r maven
