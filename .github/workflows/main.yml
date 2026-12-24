@@ -28,16 +28,21 @@ jobs:
       - name: Checkout build-gtsam repo
         uses: actions/checkout@v7
       - name: Download artifacts
-        # downloads the contents of ~/releases into ./publish.
         uses: actions/download-artifact@v8
         with:
-          # pattern: maven/release/*
-          path: ./publish
+          pattern: Maven-gtsam-vendordep
+          path: ./releases
           merge-multiple: true
-      - name: Commit files
+      - name: mv
+        run: mv ./releases/maven/release/* ./releases
+      - name: rm
+        run: rm -r ./releases/maven
+      - name: ls
+        run: ls -lRa ./releases
+      - name: Commit
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git switch rc 2>/dev/null || git switch -c rc
-          git add ./publish
+          git add ./releases
           git diff --cached --quiet || git commit --dry-run -m "build-gtsam run ${{ github.run_id}}"
