@@ -17,6 +17,13 @@ jobs:
           run-id: 51629123063
           github-token: ${{ secrets.GTSAM_VENDORDEP_ARTIFACTS }}
           name: Maven-gtsam-vendordep
+      - name: Move to releases
+        # keeps non-conflicting files
+        shell: bash
+        run: rsync -a maven/release/org releases
+      - name: Remove source
+        shell: bash
+        run: rm -r maven
 
       - name: Commit files
         run: |
