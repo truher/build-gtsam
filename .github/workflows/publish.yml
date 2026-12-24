@@ -3,8 +3,7 @@ name: publish
 on: [workflow_dispatch, push]
 
 jobs:
-
-    publish-to-maven:
+  publish-to-maven:
     name: Publish to Maven
     runs-on: ubuntu-26.04
     steps:
