@@ -6,6 +6,9 @@ jobs:
   publish-to-maven:
     name: Publish to Maven
     runs-on: ubuntu-26.04
+    permissions:
+      # also needs repo permissions, see settings/actions
+      contents: write
     steps:
       - name: Checkout build-gtsam repo
         uses: actions/checkout@v7
