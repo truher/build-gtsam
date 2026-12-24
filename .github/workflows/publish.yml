@@ -33,3 +33,4 @@ jobs:
           git status
           git add ./releases
           git diff --cached --quiet || git commit -m "build-gtsam run ${{ github.run_id}}"
+          git push -u origin rc
