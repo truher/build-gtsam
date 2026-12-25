@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>org.team100.gtsam-vendordep</groupId>
+  <artifactId>gtsam-vendordep-java</artifactId>
+  <versioning>
+    <latest>0.0.4</latest>
+    <release>0.0.4</release>
+    <versions>
+      <version>0.0.4</version>
+    </versions>
+    <lastUpdated>20261224174850</lastUpdated>
+  </versioning>
+</metadata>
