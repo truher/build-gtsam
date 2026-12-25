@@ -1,5 +1,9 @@
+#
+# Pulls artifacts from gtsam-vendordep
+# and commits to the snapshots directory.
+#
+
 name: snapshot
-# push to the snapshots directory
 
 on: [workflow_dispatch]
 

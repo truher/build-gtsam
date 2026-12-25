@@ -1,3 +1,13 @@
+#
+# Run all the builds as part of one giant workflow job.
+#
+# The first job takes a very long time (around an hour),
+# so one giant job isn't great if you want to iterate
+# on the second or third job.
+#
+# So instead, I just use separate manually-triggered
+# publish jobs.
+
 name: main
 
 on: [workflow_dispatch, push]

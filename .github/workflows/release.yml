@@ -1,5 +1,8 @@
+#
+# Pulls artifacts from gtsam-vendordep
+# and commits to the releases directory.
+#
 name: release
-# push to the releases directory
 
 on: [workflow_dispatch]
 
