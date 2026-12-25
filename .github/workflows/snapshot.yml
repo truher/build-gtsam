@@ -22,9 +22,9 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           repository: truher/gtsam-vendordep
-          run-id: 51635674178
+          run-id: 51838691629
           github-token: ${{ secrets.GTSAM_VENDORDEP_ARTIFACTS }}
-          name: Maven-gtsam-vendordep
+          name: Maven
 
       - name: Move to snapshots
         # keeps non-conflicting files
